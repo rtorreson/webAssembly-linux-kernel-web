@@ -98,7 +98,7 @@ linux-web-emulator/
 
 O projeto suporta imagens Linux customizadas. Coloque os arquivos em `src/assets/images/`:
 
-### Alpine Linux (recomendado)
+### Alpine Linux 
 ```
 images/alpine/
 ├── bzImage        # Kernel
