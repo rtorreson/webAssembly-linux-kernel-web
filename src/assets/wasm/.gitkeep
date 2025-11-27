@@ -1,0 +1,13 @@
+# Go WASM Files
+
+Este diretório contém o módulo Go compilado para WebAssembly:
+
+- main.wasm      - Módulo Go WASM compilado
+- wasm_exec.js   - Runtime Go WASM
+
+Para compilar o módulo, execute:
+npm run build:wasm
+
+Ou na pasta go-wasm:
+make build
+

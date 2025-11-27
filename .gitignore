@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+out-tsc/
+*.js.map
+
+# Angular
+.angular/
+.angular/cache/
+
+# Go
+go-wasm/main.wasm
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+.nyc_output/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Generated WASM (keep .gitkeep)
+src/assets/wasm/*.wasm
+src/assets/wasm/wasm_exec.js
+
+# Downloaded v86 files (keep .gitkeep)
+src/assets/v86/*.js
+src/assets/v86/*.wasm
+src/assets/v86/*.bin
+
+# Linux images (too large for git)
+src/assets/images/**/bzImage
+src/assets/images/**/*.ext4
+src/assets/images/**/*.img
+src/assets/images/**/*.cpio
+src/assets/images/**/*.cpio.gz
+!src/assets/images/**/.gitkeep
+
+scripts

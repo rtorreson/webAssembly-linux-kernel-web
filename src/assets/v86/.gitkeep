@@ -1,0 +1,15 @@
+# v86 Emulator Files
+
+Este diretório deve conter os arquivos do emulador v86:
+
+- libv86.js - Runtime JavaScript
+- v86.wasm - Módulo WebAssembly
+- seabios.bin - BIOS
+- vgabios.bin - VGA BIOS
+
+Para obter os arquivos, execute:
+npm run setup
+
+Ou baixe manualmente de:
+https://github.com/copy/v86/releases
+

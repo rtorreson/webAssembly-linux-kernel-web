@@ -1,0 +1,17 @@
+# Linux Images
+
+Este diretório deve conter imagens Linux para boot:
+
+Estrutura esperada:
+/alpine/
+  - bzImage      (kernel comprimido)
+  - rootfs.ext4  (sistema de arquivos raiz)
+
+/buildroot/
+  - bzImage           (kernel comprimido)
+  - rootfs.cpio.gz    (initramfs)
+
+Para criar imagens personalizadas, consulte:
+- Alpine: https://alpinelinux.org/downloads/
+- Buildroot: https://buildroot.org/
+
