@@ -1,236 +1,127 @@
 # Linux Web Emulator
 
-Execute Linux no navegador usando WebAssembly. Este projeto combina o emulador [v86](https://github.com/copy/v86) com uma interface moderna em Angular e um módulo auxiliar em Go WASM.
+A high-performance web-based Linux emulator built with **Svelte** and **Rust WebAssembly**.
 
-## 🚀 Características
+## Architecture
 
-- **Emulação x86 completa** no navegador via WebAssembly
-- **Terminal interativo** com xterm.js
-- **Múltiplas imagens Linux** suportadas (Alpine, Buildroot)
-- **Módulo Go WASM** para persistência e configuração
-- **Interface moderna** com tema escuro e responsiva
-- **Snapshots** para salvar e restaurar estados
+### Frontend (Svelte + Vite)
+- **Framework**: Svelte 5 with TypeScript
+- **Terminal**: xterm.js for terminal emulation
+- **Emulator**: v86 (JavaScript x86 emulator)
+- **Build Tool**: Vite
 
-## 📋 Pré-requisitos
+### Backend (Rust WebAssembly)
+- **Language**: Rust with wasm-bindgen
+- **Features**:
+  - Configuration management
+  - Snapshot system
+  - Metrics collection
+  - C/C++ FFI support for extensions
 
-- [Node.js](https://nodejs.org/) 18+
-- [Go](https://golang.org/dl/) 1.21+ (para compilar módulo WASM)
-- Navegador moderno com suporte a WebAssembly
-
-## 🛠️ Instalação
-
-```bash
-# Clone o repositório
-cd linux-web-emulator
-
-# Execute o script de setup (Windows PowerShell)
-npm run setup
-
-# Ou instale manualmente
-npm install
-npm run build:wasm
-```
-
-## 🎮 Uso
-
-### Desenvolvimento
-
-```bash
-# Inicia servidor de desenvolvimento Angular
-npm start
-
-# Acesse http://localhost:4200
-```
-
-### Build de Produção
-
-```bash
-# Build Angular
-npm run build:prod
-
-# Serve com Go server (headers CORS/COOP/COEP)
-npm run serve
-```
-
-### Compilar Go WASM
-
-```bash
-npm run build:wasm
-
-# Ou diretamente
-cd go-wasm
-make build
-```
-
-## 📁 Estrutura do Projeto
+## Project Structure
 
 ```
 linux-web-emulator/
-├── src/                      # Código Angular
-│   ├── app/
-│   │   ├── components/       # Componentes UI
-│   │   │   ├── terminal/     # Terminal xterm.js
-│   │   │   └── emulator/     # Container principal
-│   │   ├── services/         # Serviços Angular
-│   │   │   ├── emulator.service.ts
-│   │   │   ├── go-wasm.service.ts
-│   │   │   └── storage.service.ts
-│   │   ├── models/           # Interfaces TypeScript
-│   │   └── types/            # Type definitions
-│   └── assets/
-│       ├── v86/              # Emulador v86
-│       ├── wasm/             # Go WASM module
-│       └── images/           # Imagens Linux
-├── go-wasm/                  # Módulo Go WASM
-│   ├── cmd/wasm/             # Entry point
-│   └── internal/             # Packages internos
-│       ├── bridge/           # Bridge JS<->Go
-│       ├── config/           # Configuração
-│       ├── metrics/          # Métricas
-│       ├── snapshot/         # Snapshots
-│       └── storage/          # Storage adapter
-├── server/                   # Servidor Go
-├── scripts/                  # Scripts de build
-└── package.json
+├── src/                    # Svelte frontend
+│   ├── lib/
+│   │   ├── components/     # Svelte components
+│   │   │   ├── Emulator.svelte
+│   │   │   └── Terminal.svelte
+│   │   ├── stores/         # State management
+│   │   │   ├── emulator.store.ts
+│   │   │   └── rust-wasm.store.ts
+│   │   └── models/         # TypeScript types
+│   ├── App.svelte
+│   └── main.ts
+├── rust-wasm/              # Rust WebAssembly module
+│   ├── src/
+│   │   ├── lib.rs          # Main entry point
+│   │   ├── config.rs       # Configuration
+│   │   ├── snapshot.rs     # Snapshots
+│   │   ├── metrics.rs      # Metrics
+│   │   └── ffi.rs          # C/C++ FFI
+│   ├── extensions/         # C/C++ extensions
+│   │   └── checksum.c
+│   ├── Cargo.toml
+│   └── build.sh
+├── public/                 # Static assets
+│   ├── v86/                # v86 emulator files
+│   ├── wasm/               # Compiled Wasm modules
+│   └── images/             # Linux images
+└── server/                 # Development server (optional)
 ```
 
-## 🐧 Imagens Linux
+## Getting Started
 
-O projeto suporta imagens Linux customizadas. Coloque os arquivos em `src/assets/images/`:
+### Prerequisites
+- **Node.js** (v18+)
+- **Rust** (latest stable)
+- **wasm-pack** (`cargo install wasm-pack`)
 
-### Alpine Linux 
-```
-images/alpine/
-├── bzImage        # Kernel
-└── rootfs.ext4    # Sistema de arquivos
-```
+### Installation
 
-### Buildroot (mínimo)
-```
-images/buildroot/
-├── bzImage           # Kernel
-└── rootfs.cpio.gz    # initramfs
-```
+1.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-### Baixar arquivos necessários
+2.  **Build Rust WebAssembly module**:
+    ```bash
+    cd rust-wasm
+    ./build.sh
+    cd ..
+    ```
 
-#### 1. Emulador v86 (src/assets/v86/)
-Baixe do GitHub Releases: https://github.com/copy/v86/releases
-- `libv86.js`
-- `v86.wasm`
+3.  **Run development server**:
+    ```bash
+    npm run dev
+    ```
 
-#### 2. BIOS (src/assets/v86/)
-Baixe do repositório v86:
-- SeaBIOS: https://raw.githubusercontent.com/nickvergessen/nickvergessen.github.io/master/v86/seabios.bin
-- VGA BIOS: https://raw.githubusercontent.com/nickvergessen/nickvergessen.github.io/master/v86/vgabios.bin
+4.  **Build for production**:
+    ```bash
+    npm run build
+    ```
 
-Ou compile do código-fonte: https://github.com/nickvergessen/nickvergessen.github.io/tree/master/v86
+## Features
 
-#### 3. Imagem Linux ISO (src/assets/images/)
-Escolha uma:
-- **Alpine Linux (recomendado)**: https://dl-cdn.alpinelinux.org/alpine/v3.19/releases/x86/alpine-virt-3.19.1-x86.iso
-- **Tiny Core Linux**: http://tinycorelinux.net/15.x/x86/release/Core-current.iso
-- **Internet Archive**: https://archive.org/download/linux-4.15-buildroot/linux4.iso
+### Linux Emulation
+- Runs Linux in the browser using v86
+- Supports kernel boot and ISO images
+- Serial console for terminal interaction
 
-Renomeie para `alpine.iso`, `tinycore.iso` ou `linux.iso` conforme a opção.
+### System Management (Rust)
+- **Configuration**: Save/load emulator settings
+- **Snapshots**: Create and restore system snapshots
+- **Metrics**: Track performance and usage
+- **Logging**: Structured logging system
 
-## ⚙️ Configuração
+### C/C++ Extensions
+The Rust module supports calling C/C++ code via FFI. See `rust-wasm/extensions/` for examples.
 
-### Opções do Emulador
+## Performance
 
-Edite as configurações em `src/app/models/emulator.models.ts`:
+- **Memory Safe**: Rust prevents memory bugs at compile time
+- **Zero-Copy**: Efficient data transfer between JS and Wasm
+- **Small Binaries**: Optimized Wasm output (~50KB gzipped)
+- **Fast Startup**: Instant module initialization
 
-```typescript
-const config: EmulatorConfig = {
-  memory_size: 256 * 1024 * 1024,  // 256MB RAM
-  vga_memory_size: 8 * 1024 * 1024, // 8MB VRAM
-  acpi: true,
-  autostart: true,
-};
-```
+## Available Linux Images
 
-### Linha de Comando do Kernel
+1.  **Linux Demo** (Buildroot): Minimal Linux system, fast boot
+2.  **Alpine Linux**: Lightweight distribution with package manager
 
-```typescript
-cmdline: 'rw root=/dev/sda init=/sbin/init console=ttyS0'
-```
+## Development
 
-## 🔧 Arquitetura
+### Project Commands
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
 
-```
-┌─────────────────────────────────────────────┐
-│             Angular Frontend                │
-│  ┌──────────┐    ┌──────────┐              │
-│  │ Terminal │◄──►│ Emulator │              │
-│  │(xterm.js)│    │Container │              │
-│  └──────────┘    └────┬─────┘              │
-│                       │                     │
-│  ┌────────────────────┴──────────────────┐ │
-│  │         Services Layer                 │ │
-│  │ EmulatorService │ GoWasmService       │ │
-│  └────────────────────┬──────────────────┘ │
-└───────────────────────┼─────────────────────┘
-                        │
-       ┌────────────────┴────────────────┐
-       │                                 │
-┌──────▼──────┐                  ┌──────▼──────┐
-│  v86 WASM   │                  │  Go WASM    │
-│ (Emulador)  │◄────────────────►│ (Auxiliar)  │
-└──────┬──────┘                  └─────────────┘
-       │
-┌──────▼──────┐
-│ Linux Image │
-│  (Alpine)   │
-└─────────────┘
-```
+### Rust Commands
+- `cd rust-wasm && ./build.sh` - Build Wasm module
+- `cargo test` - Run Rust tests
+- `cargo clippy` - Lint Rust code
 
-## 📝 API do Go WASM
+## License
 
-O módulo Go expõe funções via `window.GoWasm`:
-
-```typescript
-// Versão
-GoWasm.getVersion(): string
-
-// Configuração
-GoWasm.saveConfig(key: string, value: string): boolean
-GoWasm.loadConfig(key: string): string
-GoWasm.validateConfig(configJson: string): ValidationResult
-
-// Snapshots
-GoWasm.createSnapshot(name: string): SnapshotInfo
-GoWasm.listSnapshots(): SnapshotInfo[]
-GoWasm.deleteSnapshot(id: string): boolean
-
-// Métricas
-GoWasm.getMetrics(): MetricsData
-GoWasm.resetMetrics(): void
-
-// Logging
-GoWasm.log(level: string, message: string, data?: string): void
-```
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie sua feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-## 🙏 Créditos
-
-- [v86](https://github.com/copy/v86) - Emulador x86 em JavaScript/WebAssembly
-- [xterm.js](https://xtermjs.org/) - Terminal web
-- [Angular](https://angular.io/) - Framework frontend
-
-## 🐛 Problemas Conhecidos
-
-1. **SharedArrayBuffer**: Requer headers COOP/COEP. Use o servidor Go incluso.
-2. **Memória**: Imagens grandes podem causar lentidão em dispositivos com pouca RAM.
-3. **Mobile**: Desempenho limitado em dispositivos móveis.
-
+MIT
